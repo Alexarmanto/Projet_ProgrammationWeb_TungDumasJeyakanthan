@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Efrei - Département Informatique</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="../js/script.js"></script>
+    <link rel="icon" type="image/jpeg" href="../data/favicon.png">
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <a href="../html/accueil.html" class="logo">
+<img src="../data/logo-efrei.png" alt="Logo Efrei">            <span>Département Informatique</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="../html/accueil.html">Accueil</a></li>
+                <li><a href="../html/formations.html">Formations</a></li>
+                <li><a href="../html/equipe.html">Équipe</a></li>
+                <li><a href="../html/vie_etudiante.html">Vie Étudiante</a></li>
+                <li><a href="../html/professionnel.html">Professionnalisation</a></li>
+                <li><a href="../html/a_propos.html" class="active">A propos</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="equipe-hero"> 
+    <div class="container">
+        <h1>L'Excellence Pédagogique</h1>
+        <p>Rencontrez les experts, chercheurs et professionnels qui forment les ingénieurs de demain.</p>
+    </div>
+</section>
+
+    <section class="intro-text-section">
+        <div class="container">
+            <h2>Une expertise au cœur de l'innovation</h2>
+            <p>
+                Notre corps enseignant est composé d'experts techniques et de chercheurs passionnés par 
+                les domaines de pointe : <strong>Intelligence Artificielle, Cloud Computing, Cyberdéfense et Big Data</strong>.
+                Ils partagent une ambition commune : transmettre le savoir et accompagner nos étudiants vers la réussite professionnelle.
+            </p>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <div class="team-grid">
+                
+                <div class="team-card">
+                    <div class="img-wrapper">
+<img src="../data/directeur.png" alt="Photo Directeur">                    </div>
+                    <div class="card-content">
+                        <h3>Cherifa Ben Khelil</h3>
+                        <span class="role">Enseignante-chercheuse en informatique</span>
+                        <p class="bio">Cherifa a obtenu son doctorat en 2019, réalisant une thèse en cotutelle entre l'Ecole Nationale des Sciences de l'Informatique en Tunisie et l'Université d'Orléans en France.</p>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="img-wrapper">
+<img src="../data/prof-cyber.png" alt="Photo Prof Cyber">                    </div>
+                    <div class="card-content">
+                        <h3>Asma Gabis</h3>
+                        <span class="role">Enseignante-chercheuse en informatioque et responsable du département informatique</span>
+                        <p class="bio">Elle a obtenu son diplôme d'ingénieur d'Etat en informatique en 2006 à l'Ecole nationale Supérieure d'informatique (ESI) avant d'obtenir en 2010 son Magistère.</p>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="img-wrapper">
+<img src="../data/intervenant-1.png" alt="Photo Intervenant">                    </div>
+                    <div class="card-content">
+                        <h3>Yvan Guifo Fodjo</h3>
+                        <span class="role">Enseignant-Chercheur en informatique</span>
+                        <p class="bio">Yvan a obtenu son doctorat en informatique 2023. Il a préparé sa thèse à la Sorbonne Université au sein de l'équipe MoVe du LIP6 où il a également exercé en tant que attaché temporaire d'enseignement de recherche. </p>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="img-wrapper">
+<img src="../data/intervenant-web-1.png" alt="Photo Intervenant Web">                    </div>
+                    <div class="card-content">
+                        <h3>Mohamed Hamidi</h3>
+                        <span class="role">Enseignant-chercheur en informatique</span>
+                        <p class="bio">Mohamed Hamidi a obtenu son doctorat en 2019 à l'Université Med V de Rabat au Maroc en sécurité multimédia et vision par ordinateur.</p>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="img-wrapper">
+<img src="../data/intervenant-web-2.png" alt="Photo Intervenant Web">                    </div>
+                    <div class="card-content">
+                        <h3>Mourad Kmimech</h3>
+                        <span class="role">Enseignant-chercheur en informatique</span>
+                        <p class="bio">Mourad Kmimech a obtenu son diplôme d'Etudes Approfondies (DEA) à l'école d'ingénieurs de Sfax (Tunisie) en 2003.</p>
+                    </div>
+                </div>
+                </div>
+        </div>
+        <button id="chatbot-toggler" onclick="toggleChat()">
+    💬 Besoin d'aide ?
+</button>
+
+<div id="chatbot-container" class="hidden">
+    <div class="chat-header">
+        <h4>Assistant EFREI</h4>
+        <button onclick="toggleChat()" class="close-btn">✖</button>
+    </div>
+    
+    <div id="chat-box">
+        <div class="bot-message">Bonjour ! Posez-moi une question sur le département Informatique.</div>
+    </div>
+    
+    <div class="chat-input-area">
+        <input type="text" id="user-input" placeholder="Écrivez votre message..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()">Envoyer</button>
+    </div>
+</div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">EFREI</div>
+                <p>L'Efrei, Grande École généraliste du numérique depuis 1936</p>
+                <div class="socials">
+                </div>
+            </div>
+            <div class="footer-right">
+                <h4>Contact & Support</h4>
+                <ul>
+                    <li><a href="a_propos.html">À Propos</a></li> 
+                    <li>+33 1 00 00 00 00</li>
+                    <li>admissions@efrei.fr</li>
+                    <li>30-32 Av. de la République, 94800 Villejuif</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Efrei - Tous droits réservés | Privacy Policy | Terms</p>
+        </div>
+    </footer>
+
+</body>
+</html>

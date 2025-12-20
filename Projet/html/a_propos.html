@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Efrei - Département Informatique</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="../js/script.js"></script>
+<link rel="icon" type="image/png" href="../data/favicon.png"></head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <a href="../html/accueil.html" class="logo">
+        <img src="../data/logo-efrei.png" alt="Logo Efrei">            
+        <span>Département Informatique</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="../html/accueil.html">Accueil</a></li>
+                <li><a href="../html/formations.html">Formations</a></li>
+                <li><a href="../html/equipe.html">Équipe</a></li>
+                <li><a href="../html/vie_etudiante.html">Vie Étudiante</a></li>
+                <li><a href="../html/professionnel.html">Professionnalisation</a></li>
+                <li><a href="../html/a_propos.html" class="active">A propos</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Le Groupe ING1NEW1</h1>
+            <p>Présentation des membres et du projet de site web du département informatique de l'Efrei.</p>
+        </div>
+    </section>
+
+    <section class="project-intro-section">
+        <div class="container">
+            <h2>Notre Mission : programmer un super site web pour le département informatique ! </h2>
+            <p class="intro-text">
+                Ce site vitrine a été réalisé dans le cadre du module T1504N-INGE1-New de l'Efrei. 
+                Nous avons suivi les contraintes imposées : utilisation exclusive de <strong>HTML5, CSS3 et JavaScript</strong>. L'objectif était de mettre en pratique les connaissances acquises sur la navigation, le design responsive, la manipulation de formulaires et l'interactivité.
+            </p>
+            <p class="group-info">
+                <strong>Groupe :</strong> ING1NEW1<br>
+            </p>
+            <hr>
+        </div>
+    </section>
+<section class="pedagogie-section bg-light">
+        <div class="container">
+            <h2 class="section-title">Fonctionnalités Principales</h2>
+            
+            <div class="pedago-grid">
+                
+                <div class="pedago-item">
+                    <h3> Chatbot Interactif</h3>
+                    <p>Développement d'un assistant virtuel capable de répondre aux questions qui charge dynamiquement un fichier externe <code>data.json</code>.</p>
+                </div>
+
+                <div class="pedago-item">
+                    <h3> Planning Dynamique</h3>
+                    <p>Création d'un emploi du temps de permanence personnalisable sur la page "Vie Étudiante". Utilisation du <code>localStorage</code> pour sauvegarder les créneaux ajoutés par l'utilisateur.</p>
+                </div>
+
+                <div class="pedago-item">
+                    <h3> Carrousel d'Images</h3>
+                    <p>Slider infini codé en JavaScript pur sur la page d'accueil, permettant une navigation fluide entre les différents atouts du campus.</p>
+                </div>
+
+                <div class="pedago-item">
+                    <h3> Fenêtres Modales</h3>
+                    <p>Système de pop-ups pour afficher les détails des associations et des articles sans recharger la page, améliorant l'expérience utilisateur.</p>
+                </div>
+
+                <div class="pedago-item">
+                    <h3> Responsive Design</h3>
+                    <p>Mise en page adaptative pour garantir l'affichage sur tous les écrans.</p>
+                </div>
+            <div class="center-btn" style="margin-top: 50px;">
+                <a href="https://github.com/Alexarmanto/Projet_ProgrammationWeb_TungDumasJeyakanthan" target="_blank" class="btn-outline">
+                    Voir le code sur GitHub 
+                </a>
+            </div>
+            </div>
+        </div>
+    </section>
+<section class="team-section">
+        <div class="container">
+            <div class="members-grid">
+
+                <article class="member-card">
+                    <div class="member-header">
+                        <img src="../data/IMG-4877.jpg" alt="Photo TUNG Alexandre">
+                        <div>
+                            <h3>TUNG Alexandre</h3>
+                            <span class="member-role">Développeur Web & Structure</span>
+                        </div>
+                    </div>
+                    <p class="contribution-text">
+                        <br><strong>Contribution :</strong> Mise en place de l'architecture générale du site, gestion du dépôt Git et harmonisation du CSS (Responsive Design) sur l'ensemble des pages.
+                    </p>
+                </article>
+
+                <article class="member-card">
+                    <div class="member-header">
+                        <img src="../data/IMG-4865.jpg" alt="Photo DUMAS Eloi">
+                        <div>
+                            <h3>DUMAS Eloi</h3>
+                            <span class="member-role">Développeur Web & Interactivité</span>
+                        </div>
+                    </div>
+                    <p class="contribution-text">
+                        <br><strong>Contribution :</strong> Développement HTML/CSS de la page principale et programmation JavaScript des éléments dynamiques (carrousel interactif, menus).
+                    </p>
+                </article>
+
+                <article class="member-card">
+                    <div class="member-header">
+                        <img src="../data/IMG-4873.jpg" alt="Photo JEYAKANTHAN Matusun">
+                        <div>
+                            <h3>JEYAKANTHAN Matusun</h3>
+                            <span class="member-role">Développeur Web & Contenu</span>
+                        </div>
+                    </div>
+                    <p class="contribution-text">
+                        <br><strong>Contribution :</strong> Intégration HTML/CSS des pages de contenu, mise en page des grilles (enseignants, logos partenaires) et intégration des médias.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+        <button id="chatbot-toggler" onclick="toggleChat()">
+    💬 Besoin d'aide ?
+</button>
+
+<div id="chatbot-container" class="hidden">
+    <div class="chat-header">
+        <h4>Assistant EFREI</h4>
+        <button onclick="toggleChat()" class="close-btn">✖</button>
+    </div>
+    
+    <div id="chat-box">
+        <div class="bot-message">Bonjour ! Posez-moi une question sur le département Informatique.</div>
+    </div>
+    
+    <div class="chat-input-area">
+        <input type="text" id="user-input" placeholder="Écrivez votre message..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()">Envoyer</button>
+    </div>
+</div>
+    </section>
+
+    <footer>
+        
+        <div class="container footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">EFREI</div>
+                <p>L'Efrei, Grande École généraliste du numérique depuis 1936</p>
+                <div class="socials">
+                </div>
+            </div>
+            <div class="footer-right">
+                <h4>Contact & Support</h4>
+                <ul>
+                    <li><a href="a_propos.html">À Propos</a></li> 
+                    <li>+33 1 00 00 00 00</li>
+                    <li>admissions@efrei.fr</li>
+                    <li>30-32 Av. de la République, 94800 Villejuif</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Efrei - Tous droits réservés | Privacy Policy | Terms</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+[
+  {
+    "keywords": ["bonjour", "salut", "hello", "coucou", "yo", "hi"],
+    "response": "Bonjour ! Je suis l'assistant virtuel du département Informatique de l'EFREI. Posez-moi une question sur les formations, les admissions ou la vie étudiante !"
+  },
+  {
+    "keywords": ["adresse", "ou", "localisation", "campus", "plan", "acces", "metro", "transport"],
+    "response": "Le département est situé sur le campus de Villejuif. Il est accessible via la Ligne 7 du métro (Arrêt Villejuif Louis Aragon) et la future ligne 15."
+  },
+  {
+    "keywords": ["contact", "mail", "email", "telephone", "joindre", "numero"],
+    "response": "Vous trouverez toutes nos coordonnées (adresse physique, téléphone et email spécifique) sur la page 'Contact' du site."
+  },
+  {
+    "keywords": ["admission", "inscription", "postuler", "candidature", "rentrer", "comment"],
+    "response": "Pour le post-bac, l'admission se fait via Parcoursup ou le Concours Puissance Alpha. Des admissions parallèles sont aussi possibles pour les autres niveaux."
+  },
+  {
+    "keywords": ["formation", "etude", "cursus", "diplome", "niveau"],
+    "response": "Nous proposons deux cycles principaux : des Bachelors (Bac+3, grade de licence) et le Cycle Ingénieur (Bac+5) avec différentes majeures."
+  },
+  {
+    "keywords": ["bachelor", "licence", "bac+3", "web", "cybersecurite"],
+    "response": "Nos Bachelors couvrent plusieurs spécialités : Informatique générale, Cybersécurité & Réseaux, et Développeur Web & IA."
+  },
+  {
+    "keywords": ["ingenieur", "cycle", "bac+5", "master", "majeure"],
+    "response": "Le Cycle Ingénieur propose des filières spécialisées comme l'Information Technology (IT), la Data Science, la Sécurité, ou les Systèmes Embarqués."
+  },
+  {
+    "keywords": ["cours", "matiere", "programme", "apprendre", "techno", "langage"],
+    "response": "Au programme : Développement Web et Mobile, Cybersécurité, Bases de données, IA, Machine Learning, ainsi que de la gestion de projet."
+  },
+  {
+    "keywords": ["alternance", "stage", "entreprise", "professionnel", "apprentissage"],
+    "response": "La professionnalisation est au cœur de nos formations avec des possibilités d'alternance et de nombreux stages grâce à notre réseau d'entreprises partenaires."
+  },
+  {
+    "keywords": ["metier", "debouche", "job", "travail", "carriere", "futur"],
+    "response": "Nos diplômés deviennent Développeurs Full-stack, Data Scientists, Ingénieurs DevOps, Administrateurs Systèmes ou encore Scrum Masters."
+  },
+  {
+    "keywords": ["vie", "asso", "club", "sport", "etudiant", "campus"],
+    "response": "La vie étudiante est riche ! Nous avons des clubs de programmation, de robotique, d'e-sport et de cybersécurité (CTF), ainsi que des espaces de coworking modernes."
+  },
+  {
+    "keywords": ["prof", "enseignant", "equipe", "chercheur"],
+    "response": "Notre corps enseignant est composé d'experts techniques et de chercheurs spécialisés en IA, Cloud Computing, Cyberdéfense et Big Data."
+  },
+  {
+    "keywords": ["evenement", "jpo", "date", "conf", "atelier"],
+    "response": "Nous organisons régulièrement des Journées Portes Ouvertes, des conférences et des ateliers technologiques. Consultez la section 'Actualités' pour les dates."
+  },
+  {
+    "keywords": ["aide", "help", "sos", "question"],
+    "response": "Essayez d'utiliser des mots clés simples comme : 'inscription', 'bachelor', 'métier', 'adresse' ou 'stage'."
+  },
+  {
+    "keywords": ["bye", "au revoir", "merci", "fin", "a plus"],
+    "response": "Au revoir et à bientôt sur le campus de l'EFREI !"
+  }
+]

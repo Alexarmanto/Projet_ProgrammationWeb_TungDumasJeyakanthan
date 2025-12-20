@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Efrei - Département Informatique</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="../data/favicon.png">
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <a href="../html/accueil.html" class="logo">
+<img src="../data/logo-efrei.png" alt="Logo Efrei">            <span>Département Informatique</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="../html/accueil.html">Accueil</a></li>
+                <li><a href="../html/formations.html">Formations</a></li>
+                <li><a href="../html/equipe.html">Équipe</a></li>
+                <li><a href="../html/vie_etudiante.html">Vie Étudiante</a></li>
+                <li><a href="../html/professionnel.html">Professionnalisation</a></li>
+                <li><a href="../html/a_propos.html" class="active">A propos</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Département Informatique</h1>
+                <p>Plus qu'un diplôme, une Expertise : Ingénieur de l'Ère Digitale</p>
+            </div>
+            <div class="hero-image">
+                <img src="../data/homepage-presentation-campus-EFREI-1024x684.jpg" alt="Campus Efrei"> </div>
+        </div>
+    </section>
+
+<section class="carousel-section">
+    <div class="container">
+        
+        <div class="carousel-wrapper">
+            <button class="nav-btn prev" id="prevBtn">&#10094;</button>
+            
+            <div class="carousel-container">
+                <div class="carousel-track" id="track">
+                    
+                    <div class="card" data-index="0">
+                        <h3>Le Campus de Villejuif.</h3>
+                        <p>"Notre base : un Campus Moderne pour la Tech de Demain."</p>
+                    </div>
+                    
+                    <div class="card" data-index="1">
+                        <h3>Étudiants en pleine action.</h3>
+                        <p>"Innover en Lab : Accès aux plateformes pédagogiques de pointe."</p>
+                    </div>
+                    
+                    <div class="card" data-index="2">
+                        <h3>Un diplômé en situation.</h3>
+                        <p>"De la Formation à l'Emploi : Nos Partenaires recrutent nos experts."</p>
+                    </div>
+
+                    <div class="card" data-index="3">
+                        <h3>Vie associative riche.</h3>
+                        <p>"Plus de 60 associations pour s'épanouir en dehors des cours."</p>
+                    </div>
+
+                    <div class="card" data-index="4">
+                        <h3>International.</h3>
+                        <p>"Des semestres d'études partout dans le monde."</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <button class="nav-btn next" id="nextBtn">&#10095;</button>
+        </div>
+
+    </div>
+</section>
+
+<div id="articleModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" id="closeArticleModal">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalTitle">Titre de l'article</h2>
+            </div>
+            <div class="modal-body" style="display: block;"> <div id="modalBodyContent" style="padding: 20px; line-height: 1.8; color: #333;">
+                </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/script.js"></script>
+
+    <section class="stats-section">
+        <div class="container">
+            <h2>Prêt à façonner l'ère du Numérique ?</h2>
+            <p class="subtitle">Rejoignez les 18 000+ Alumni qui transforment déjà l'industrie de la Tech et du Digital.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="number">7 000+</span>
+                    <span class="label">Étudiants sur les campus</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">46 500 € +</span>
+                    <span class="label">Salaire annuel moyen à l'embauche</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">&lt; 2 mois</span>
+                    <span class="label">Délai moyen d'embauche</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-section">
+        <div class="container">
+            <h2>Actualités et Ressources</h2>
+            
+            <div class="news-grid">
+                <article class="news-card">
+                    <span class="category">INNOVATION</span>
+                    <h3>Cybersécurité : Nos étudiants remportent le dernier Hackathon national</h3>
+                    <a href="#" class="read-more news-btn" data-index="0">Lire la suite &rarr;</a>
+                </article>
+                
+                <article class="news-card">
+                    <span class="category">CARRIÈRES</span>
+                    <h3>Programme Data Science : Lancement d'un nouveau partenariat</h3>
+                    <a href="#" class="read-more news-btn" data-index="1">Lire la suite &rarr;</a>
+                </article>
+                
+                <article class="news-card">
+                    <span class="category">RECHERCHE</span>
+                    <h3>Dr. Martin publie un article majeur sur le Cloud Computing</h3>
+                    <a href="#" class="read-more news-btn" data-index="2">Lire la suite &rarr;</a>
+                </article>
+            </div>
+
+            <div class="center-btn">
+                <a href="https://www.efrei.fr/" target="_blank" class="btn-outline">Toutes les ressources</a>
+            </div>
+        </div>
+        <button id="chatbot-toggler" onclick="toggleChat()">
+    💬 Besoin d'aide ?
+</button>
+
+<div id="chatbot-container" class="hidden">
+    <div class="chat-header">
+        <h4>Assistant EFREI</h4>
+        <button onclick="toggleChat()" class="close-btn">✖</button>
+    </div>
+    
+    <div id="chat-box">
+        <div class="bot-message">Bonjour ! Posez-moi une question sur le département Informatique.</div>
+    </div>
+    
+    <div class="chat-input-area">
+        <input type="text" id="user-input" placeholder="Écrivez votre message..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()">Envoyer</button>
+    </div>
+</div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">EFREI</div>
+                <p>L'Efrei, Grande École généraliste du numérique depuis 1936</p>
+                <div class="socials">
+                </div>
+            </div>
+            <div class="footer-right">
+                <h4>Contact & Support</h4>
+                <ul>
+                    <li><a href="a_propos.html">À Propos</a></li> 
+                    <li>+33 1 00 00 00 00</li>
+                    <li>admissions@efrei.fr</li>
+                    <li>30-32 Av. de la République, 94800 Villejuif</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Efrei - Tous droits réservés | Privacy Policy | Terms</p>
+        </div>
+    </footer>
+
+
+</body>
+</html>

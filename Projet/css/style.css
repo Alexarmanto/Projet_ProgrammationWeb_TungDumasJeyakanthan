@@ -1,0 +1,1863 @@
+/* VARIABLES ET RESET */
+:root {
+    --primary-blue: #1a2b56; /* Bleu foncé de l'Efrei */
+    --accent-blue: #2a4b8d;
+    --text-white: #ffffff;
+    --text-dark: #333333;
+    --bg-light: #f9f9f9;
+    --border-color: #e0e0e0;
+    --font-main: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+/* HEADER */
+header {
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+    padding: 15px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 25px; 
+    text-decoration: none;
+    
+    padding: 0; /* Important : Retire le padding extérieur */
+    border: none; /* Important : Retire la bordure extérieure */
+    
+    transition: all 0.2s ease;
+}
+
+/* Laisse un effet subtil de survol sur la zone cliquable entière */
+.logo:hover {
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Assurez-vous que le texte "Département Informatique" reste blanc */
+.logo span {
+    /* Styles de l'encadré permanent */
+    padding: 5px 10px; 
+    border: 2px solid rgba(255, 255, 255, 0.3); /* Encadré permanent semi-transparent */
+    border-radius: 5px;
+    
+    /* Assure que la bordure et le padding s'appliquent correctement */
+    display: inline-block; 
+    color: white; /* Assure la couleur du texte */
+    
+    transition: all 0.2s ease;
+}
+
+.logo img {
+    height: 40px; /* Ajuster selon ton image */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+nav a.active {
+    color: var(--text-white);
+    
+    /* AJOUTER CECI POUR FORCER LA SUPPRESSION DU SOULIGNEMENT */
+    text-decoration: none !important; 
+}
+
+/* HERO SECTION */
+.hero {
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+    padding: 60px 0 100px 0; /* Espace en bas pour l'image */
+}
+
+.hero-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* CAROUSEL SECTION */
+.carousel-section {
+    padding: 50px 0;
+    margin-top: -50px; /* Pour chevaucher un peu le bleu si besoin, sinon retirer */
+    background-color: var(--text-white);
+}
+
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.cards-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto; /* Pour le responsive */
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 40px 20px;
+    flex: 1;
+    min-width: 280px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.card p {
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+/* STATS SECTION */
+.stats-section {
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+    text-align: center;
+    padding: 80px 0;
+}
+
+.stats-section h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.stats-section .subtitle {
+    margin-bottom: 50px;
+    opacity: 0.9;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-item .number {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.stat-item .label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ACTUALITÉS SECTION */
+.news-section {
+    padding: 80px 0;
+}
+
+.news-section h2 {
+    text-align: center;
+    color: var(--primary-blue);
+    margin-bottom: 50px;
+    font-size: 1.8rem;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.news-card {
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    background: white;
+    transition: transform 0.2s;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.category {
+    color: #4facfe; /* Bleu clair */
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.news-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--primary-blue);
+}
+
+.read-more {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.center-btn {
+    text-align: center;
+}
+
+.btn-outline {
+    border: 2px solid var(--border-color);
+    padding: 10px 25px;
+    font-weight: bold;
+    color: var(--primary-blue);
+    display: inline-block;
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-blue);
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+/* FOOTER */
+footer {
+    background-color: #222;
+    color: #ccc;
+    padding: 60px 0 20px 0;
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.footer-right ul {
+    list-style: none;
+}
+
+.footer-right li {
+    margin-bottom: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+    font-size: 0.8rem;
+}
+
+/* RESPONSIVE  */
+@media (max-width: 768px) {
+    .header-content, .hero-grid, .carousel-wrapper, .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .cards-container {
+        flex-direction: column;
+    }
+}
+
+/* Container global du carrousel avec les boutons */
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+}
+
+/* La "fenêtre" qui délimite la zone visible */
+.carousel-container {
+    width: 100%;
+    overflow: hidden; /* Cache tout ce qui dépasse */
+    padding: 10px 0; /* Un peu d'espace pour l'ombre des cartes */
+}
+
+/* La longue bande qui contient les cartes */
+.carousel-track {
+    display: flex;
+    gap: 20px; /* Espace entre les cartes */
+    transition: transform 0.5s ease-in-out; /* Animation fluide du glissement */
+    /* Pas de largeur définie, elle s'adapte au contenu */
+}
+
+/* Les cartes */
+.card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    padding: 30px 20px;
+    /* Important : Flex-shrink 0 empêche les cartes de s'écraser */
+    flex: 0 0 300px; 
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-radius: 8px;
+}
+
+/* Style des boutons */
+.nav-btn {
+    background: #1a2b56; /* Bleu Efrei */
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.nav-btn:hover {
+    background-color: #2a4b8d;
+}
+
+
+
+
+/* Eloi rajout 
+/* --- AJOUTS POUR LA PAGE VIE ETUDIANTE --- */
+
+/* Hero plus petit pour les pages internes */
+.small-hero {
+    padding: 60px 0;
+    text-align: center;
+}
+.center-text {
+    width: 100%;
+    text-align: center;
+}
+
+/* Section Témoignage */
+.temoignage-section {
+    background-color: var(--bg-light);
+    padding: 60px 0;
+    text-align: center;
+}
+.quote-box blockquote {
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    font-family: serif; /* Pour un style citation */
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.quote-box cite {
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+/* Section Events (Liste verticale) */
+.alternate-bg {
+    background-color: #f0f4f8; /* Un bleu très très pâle */
+}
+.events-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.event-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--accent-blue);
+}
+.date-badge {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    min-width: 70px;
+}
+.date-badge .day {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1;
+}
+.date-badge .month {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+.event-details h3 {
+    margin: 0 0 5px 0;
+    color: var(--primary-blue);
+}
+.event-details p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+/* Section Calendrier / Tableau */
+.planning-section {
+    padding: 80px 0;
+    text-align: center;
+}
+.table-responsive {
+    overflow-x: auto;
+}
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+.schedule-table th, 
+.schedule-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+.schedule-table th {
+    background-color: var(--primary-blue);
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+.schedule-table tr:hover {
+    background-color: #f5f5f5;
+}
+.schedule-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* Responsive spécifique */
+@media (max-width: 768px) {
+    .event-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .schedule-table th, .schedule-table td {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* --- STYLE MODALE ASSOCIATIONS (MINI PAGE) --- */
+
+.modal-overlay {
+    display: none; /* Caché par défaut */
+    position: fixed;
+    z-index: 1000; /* Au dessus de tout */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Fond sombre semi-transparent */
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px); /* Effet flou joli */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    width: 90%;
+    max-width: 1000px;
+    height: 85vh; /* 85% de la hauteur de l'écran */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden; /* Empêche la modale de déborder */
+}
+
+.modal-header {
+    padding: 30px;
+    background-color: var(--primary-blue);
+    color: white;
+    text-align: center;
+    flex-shrink: 0; /* Header ne rétrécit pas */
+}
+
+.modal-header h2 {
+    margin-bottom: 10px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: #ff6b6b;
+}
+
+/* Filtres */
+.filter-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: white;
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+/* Corps de la modale scrollable */
+.modal-body {
+    padding: 30px;
+    overflow-y: auto; /* Scroll vertical */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Grille responsive auto */
+    gap: 20px;
+    background-color: #f4f6f9;
+}
+
+/* Cartes dans la modale */
+.asso-mini-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.asso-mini-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-blue);
+}
+
+.asso-mini-card h4 {
+    color: var(--primary-blue);
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.asso-mini-card p {
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Tags catégories */
+.asso-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: white;
+    background-color: #95a5a6; /* Gris par défaut */
+}
+
+/* Couleurs spécifiques par catégorie */
+.asso-tag.technologiques { background-color: #3498db; }
+.asso-tag.sportives { background-color: #e74c3c; }
+.asso-tag.artistiques { background-color: #9b59b6; }
+.asso-tag.humanitaires { background-color: #2ecc71; }
+.asso-tag.internationales { background-color: #f1c40f; color: #333; }
+.asso-tag.évènementielles { background-color: #e67e22; }
+
+/* Responsive Modale */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        height: 90vh;
+    }
+    .modal-body {
+        grid-template-columns: 1fr; /* 1 seule colonne sur mobile */
+    }
+}
+
+/* 1. On donne de l'air à la section complète pour qu'elle ne colle pas celle du dessous */
+.associations-section {
+    padding: 80px 0; /* 80px en haut et en bas */
+}
+
+/* 2. On écarte le bouton des cartes du dessus */
+.center-btn {
+    text-align: center;
+    margin-top: 50px; /* Espace entre les cartes et le bouton */
+}
+
+/* 3. On rend le bouton beau (Arrondi, bonne couleur, animation) */
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary-blue); /* On utilise le bleu direct, pas le gris */
+    color: var(--primary-blue);
+    padding: 12px 35px; /* Un peu plus gros */
+    font-size: 1rem;
+    font-weight: 700; /* Plus gras */
+    border-radius: 50px; /* Coins très arrondis (style pilule) */
+    cursor: pointer; /* La petite main au survol */
+    transition: all 0.3s ease; /* Animation fluide */
+    text-transform: uppercase; /* Majuscules pour faire plus "officiel" */
+    letter-spacing: 1px; /* Espacement des lettres */
+}
+
+/* 4. L'effet au survol (Hover) */
+.btn-outline:hover {
+    background-color: var(--primary-blue);
+    color: white;
+    box-shadow: 0 5px 15px rgba(26, 43, 86, 0.3); /* Une petite ombre portée */
+    transform: translateY(-3px); /* Le bouton remonte légèrement */
+}
+
+/* --- STYLE AMÉLIORÉ POUR LE CONTENU DE LA MODALE --- */
+
+#modalBodyContent {
+    font-family: 'Montserrat', sans-serif; /* On s'assure de la police */
+    font-size: 1.05rem; /* Un peu plus grand pour la lecture */
+    color: #444; /* Gris très foncé (moins agressif que le noir pur) */
+    padding: 10px 20px;
+}
+
+/* Espacement entre les paragraphes */
+#modalBodyContent p {
+    margin-bottom: 20px; 
+    text-align: justify; /* Fait "pro" comme un journal */
+    line-height: 1.8;
+}
+
+/* Style pour les mots importants (balise <strong>) */
+#modalBodyContent strong {
+    color: var(--primary-blue); /* Le bleu de l'Efrei */
+    font-weight: 700;
+}
+
+/* Style pour les citations ou emphase (balise <em>) */
+#modalBodyContent em {
+    color: var(--accent-blue);
+    font-style: italic;
+}
+
+/* Petit trait de séparation sous le titre de la modale pour faire propre */
+.modal-header {
+    border-bottom: 4px solid var(--accent-blue);
+}
+
+
+/* --- STYLE FORMULAIRE AJOUT PLANNING --- */
+.add-planning-form {
+    background-color: #f4f6f9;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.add-planning-form h3 {
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.add-planning-form input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.lieu-selection {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.radio-label {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* Style spécifique pour l'input de la salle pour qu'il ne soit pas trop large */
+#inputSalleName {
+    max-width: 200px;
+}
+
+/* Bouton supprimer dans le tableau */
+.btn-delete {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.3s;
+}
+
+.btn-delete:hover {
+    background-color: #cc0000;
+}
+/* fin Eloi rajout
+
+
+
+/* --- STYLES SPÉCIFIQUES PAGE ÉQUIPE --- */
+
+/* Hero plus petit pour les sous-pages */
+.page-hero {
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+    padding: 60px 0;
+    text-align: center;
+}
+
+.page-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.page-hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Texte d'introduction */
+.intro-text-section {
+    padding: 50px 0;
+    text-align: center;
+    background-color: var(--bg-light);
+}
+
+.intro-text-section h2 {
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+.intro-text-section p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+}
+
+/* Grille de l'équipe */
+.team-section {
+    padding: 60px 0;
+    background-color: white;
+}
+
+.team-grid {
+    display: grid;
+    /* Création automatique de colonnes responsives */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px;
+}
+
+.team-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden; /* Pour que l'image respecte les bords ronds */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column; /* Pour aligner le contenu verticalement */
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-color: var(--accent-blue);
+}
+
+/* Image carrée ou rectangulaire en haut de carte */
+.img-wrapper {
+    height: 350px;
+    width: 100%;
+    background-color: #eee;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* L'image remplit la zone sans être déformée */
+    object-position: center top;
+}
+
+.card-content {
+    padding: 25px;
+    flex-grow: 1; /* Permet d'égaliser la hauteur des cartes */
+    text-align: left;
+}
+
+.team-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+    font-size: 1.3rem;
+}
+
+.team-card .role {
+    display: block;
+    color: #4facfe; /* Bleu clair style Efrei */
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.team-card .bio {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.team-card .expertise {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #666;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+
+/* --- STYLES SPÉCIFIQUES PAGE PROFESSIONNALISATION --- */
+
+/* Layout Texte + Image (Split) */
+.split-layout {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 60px 0;
+}
+
+.split-layout .text-content {
+    flex: 1;
+}
+
+.split-layout .image-content {
+    flex: 1;
+}
+
+.split-layout .image-content img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.split-layout h2 {
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+/* Liste à puces personnalisée (Checkmarks) */
+.check-list {
+    list-style: none;
+    margin: 20px 0 30px 0;
+}
+
+.check-list li {
+    margin-bottom: 15px;
+    padding-left: 30px;
+    position: relative;
+    color: #444;
+}
+
+.check-list li::before {
+    content: "✔"; /* Symbole check */
+    color: #4facfe;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* Grille des métiers */
+.jobs-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.jobs-section h3 {
+    color: var(--primary-blue);
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.job-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 30px 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.job-card:hover {
+    border-color: var(--primary-blue);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.job-card h4 {
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+/* Section Partenaires / Logos */
+.partners-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    align-items: center;
+}
+
+.partner-logo {
+    font-weight: bold;
+    color: #888;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    transition: 0.3s;
+    /* Ici, tu mettras tes images de logo plus tard avec <img src="..."> */
+}
+
+.partner-logo:hover {
+    opacity: 1;
+    color: var(--primary-blue);
+}
+
+/* Responsive pour le Split Layout */
+@media (max-width: 768px) {
+    .split-layout {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .check-list li {
+        text-align: left;
+    }
+}
+
+
+.logo-grid {
+    display: grid;
+    /* Répète les colonnes, chacune d'une largeur minimale de 150px, et s'ajuste à la place disponible */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 30px; /* Assure un espace suffisant entre les cellules */
+    margin-top: 40px;
+    align-items: center;
+    justify-items: center; /* Centre chaque élément horizontalement dans sa cellule */
+}
+.partner-logo {
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    /* Important : s'assure que la div elle-même ne dépasse pas les limites de la grille */
+    overflow: hidden; 
+    width: 100%;
+    height: 100%;
+}
+
+.partner-logo img {
+    max-width: 100%; /* L'image ne dépasse JAMAIS la largeur de son conteneur (.partner-logo) */
+    height: auto;
+    max-height: 80px; /* Limite la hauteur à 80px pour uniformiser la taille visuelle */
+    
+}
+
+
+
+/* --- STYLE SPÉCIFIQUE EN-TÊTE ÉQUIPE --- */
+
+.equipe-hero {
+    /* Utilise l'image comme arrière-plan */
+    background-image: linear-gradient(rgba(26, 43, 86, 0.7), rgba(26, 43, 86, 0.7)), 
+                      url('../data/df2ebea8-1490-42e4-bf13-926a039abdda.webp'); 
+    background-size: cover;
+    background-position: center 30%; /* Ajuste la position verticale pour mieux voir le sujet */
+    background-repeat: no-repeat;
+    
+    /* Reprise des styles de base */
+    color: var(--text-white);
+    padding: 80px 0; /* Plus de hauteur pour que l'image soit visible */
+    text-align: center;
+}
+
+.equipe-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    /* Ajoute une ombre légère au texte pour qu'il ressorte sur l'image */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+}
+
+.equipe-hero p {
+    font-size: 1.2rem;
+    opacity: 1;
+}
+
+/* --- STYLES SPÉCIFIQUES PAGE A PROPOS --- */
+
+.project-intro-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.project-intro-section h2 {
+    color: var(--primary-blue);
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+.intro-text {
+    max-width: 900px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+.group-info {
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 40px auto;
+    width: 50%;
+}
+
+/* Grille des membres (réutilise team-section si tu l'as déjà) */
+.members-grid {
+    display: grid;
+    /* 3 colonnes pour 3 membres, ou s'adapte sur mobile */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.member-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.member-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 15px;
+}
+
+.member-header img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%; /* Image ronde */
+    object-fit: cover;
+}
+
+.member-header h3 {
+    color: var(--primary-blue);
+    margin-bottom: 2px;
+    font-size: 1.1rem;
+}
+
+.member-role {
+    display: block;
+    color: #4facfe;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.contribution-text {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.contribution-text strong {
+    color: var(--text-dark);
+}
+
+
+/* Bouton flottant en bas à droite */
+#chatbot-toggler {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff; /* Bleu style EFREI */
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: transform 0.3s;
+}
+
+#chatbot-toggler:hover {
+    transform: scale(1.05);
+}
+
+/* Conteneur principal du Chatbot */
+#chatbot-container {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 350px;
+    height: 450px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* Classe utilitaire pour cacher le chat */
+.hidden {
+    display: none !important;
+}
+
+/* En-tête */
+.chat-header {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Zone des messages */
+#chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Bulles de messages */
+.bot-message, .user-message {
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+    font-size: 14px;
+}
+
+.bot-message {
+    background-color: #e9ecef;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 0;
+}
+
+.user-message {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
+}
+
+/* Zone de saisie */
+.chat-input-area {
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    gap: 5px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+.chat-input-area button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 480px) {
+    #chatbot-container {
+        width: 90%;
+        right: 5%;
+        bottom: 70px;
+    }
+}
+
+
+
+/* FOOTER (Styles de votre base CSS) */
+footer {
+    background-color: #222;
+    color: #ccc;
+    padding: 60px 0 20px 0;
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.footer-right ul {
+    list-style: none;
+}
+
+.footer-right li {
+    margin-bottom: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+    font-size: 0.8rem;
+}
+
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+    .programmes-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .cards-container {
+        grid-template-columns: 1fr; 
+    }
+    .majeures-grid {
+        grid-template-columns: repeat(2, 1fr); /* Deux colonnes sur tablette */
+    }
+}
+@media (max-width: 768px) {
+    .majeures-grid {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+    }
+}
+
+/* --- CSS SPÉCIFIQUE FORMATIONS ANIMÉES --- */
+
+.section-title {
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+.section-subtitle {
+    margin-bottom: 30px;
+    color: #666;
+    font-size: 1.1rem;
+}
+.section-divider {
+    border: 0; 
+    border-top: 1px solid #eee; 
+    margin: 0;
+}
+.bg-white {
+    background-color: #fff;
+}
+
+/* Grille */
+.formations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    padding-bottom: 40px;
+}
+
+/* Carte principale */
+.formation-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    cursor: pointer;
+}
+
+.formation-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+    border-color: #a0c4ff;
+}
+
+/* Header de la carte */
+.card-header {
+    padding: 25px;
+    background: #fff;
+    z-index: 2;
+    position: relative;
+}
+
+.header-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.card-header h3 {
+    color: var(--primary-blue);
+    font-size: 1.3rem;
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.toggle-icon {
+    font-size: 1.5rem;
+    color: #4facfe;
+    font-weight: 300;
+    line-height: 1;
+    transition: transform 0.4s ease;
+}
+
+.card-header p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* État Actif */
+.formation-card.active {
+    border-color: var(--primary-blue);
+    box-shadow: 0 15px 35px rgba(26, 43, 86, 0.15);
+    transform: scale(1.01); /* Léger agrandissement */
+    z-index: 10;
+}
+
+.formation-card.active .toggle-icon {
+    transform: rotate(45deg); /* Le + devient une croix */
+    color: var(--primary-blue);
+}
+
+/* Contenu Caché */
+.card-details {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, opacity 0.4s ease-out;
+    background-color: #fff;
+}
+
+.formation-card.active .card-details {
+    opacity: 1;
+    /* La max-height est gérée par JS */
+}
+
+/* Structure interne des détails */
+.details-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Partie Bleue (Infos) */
+.details-top-section {
+    background: linear-gradient(135deg, #2a4b8d 0%, #1a2b56 100%);
+    color: white;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.info-col h4 {
+    color: #8ecae6;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 5px;
+}
+
+.info-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-col li {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    opacity: 0.9;
+    padding-left: 15px;
+    position: relative;
+}
+
+.info-col li::before {
+    content: "•";
+    color: #8ecae6;
+    position: absolute;
+    left: 0;
+}
+
+/* Partie Blanche (Programme) */
+.details-bottom-section {
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-top: 1px solid #eee;
+}
+
+.details-bottom-section h4 {
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.ue-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ue-item {
+    background: white;
+    border: 1px solid #ddd;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+ /* Grille des cartes */
+        .formations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* STYLE DU BLOC FERMÉ (Minimaliste) */
+        .formation-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .formation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: var(--accent-blue);
+        }
+
+        /* Header de la carte (Toujours visible) */
+        .card-header {
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 120px; /* Hauteur uniforme */
+        }
+
+        .card-header h3 {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header p {
+            font-size: 0.95rem;
+            color: #666;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            transition: transform 0.4s;
+        }
+
+        /* ÉTAT OUVERT (ACTIVE) */
+        .formation-card.active {
+            grid-column: 1 / -1; /* Prend toute la largeur quand ouvert (optionnel, sinon retirer) */
+            border-color: var(--primary-blue);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transform: none;
+            cursor: default;
+        }
+
+        .formation-card.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* CONTENU CACHÉ (DÉTAILS) */
+        .card-details {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease, opacity 0.4s ease;
+            background-color: #f8f9fa;
+            border-top: 1px solid transparent;
+        }
+
+        .formation-card.active .card-details {
+            opacity: 1;
+            border-top-color: #eee;
+        }
+
+        /* STRUCTURE INTERNE DES DÉTAILS (Inspiré de l'image bleue) */
+        .details-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Zone bleue "Infos Pratiques" */
+        .details-top-section {
+            background-color: #4facfe; /* Bleu clair similaire image */
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--primary-blue) 100%);
+            color: white;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .info-col h4 {
+            color: #fff; /* Rose/Blanc selon image, ici blanc pour lisibilité */
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .info-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-col li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            padding-left: 15px;
+            position: relative;
+            opacity: 0.9;
+        }
+
+        .info-col li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Zone blanche "Détails du programme" */
+        .details-bottom-section {
+            padding: 30px;
+            background-color: white;
+        }
+
+        .details-bottom-section h4 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .ue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .ue-item {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 5px;
+            background: #fff;
+            font-weight: 600;
+            color: #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ue-item span.credits {
+            font-size: 0.8rem;
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #666;
+        }
+
+
+        /* --- STYLES SPÉCIFIQUES FORMATIONS --- */
+
+/* Titres des sections (remplace le style inline) */
+.section-title {
+    color: var(--primary-blue); /* Assure-toi que cette variable est définie, sinon mets #005b96 */
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    margin-bottom: 20px;
+    color: #666;
+}
+
+/* Ligne de séparation */
+.separator {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 0;
+}
+
+/* Fond blanc forcé pour la section 2 */
+.bg-white {
+    background-color: #fff;
+}
+
+
+/* --- SECTION PÉDAGOGIE --- */
+.pedagogie-section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.pedago-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.pedago-item {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.pedago-item h3 {
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+/* --- TABLEAU COMPARATIF (Points bonus) --- */
+.comparison-section {
+    padding: 50px 0;
+    background-color: #f4f6f8; /* Gris très clair */
+}
+
+.table-responsive {
+    overflow-x: auto; /* Permet le scroll sur mobile */
+}
+
+.cursus-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    margin-top: 20px;
+}
+
+.cursus-table th, .cursus-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.cursus-table th {
+    background-color: var(--primary-blue); /* Ou #005b96 si ta variable ne marche pas */
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.cursus-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cursus-table tr:hover {
+    background-color: #f9f9f9;
+}
